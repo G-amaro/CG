@@ -1,0 +1,139 @@
+<world>
+    <window width="1024" height="768" />
+    <camera>
+        <position x="180" y="100" z="180" />
+        <lookAt x="0" y="0" z="0" />
+        <up x="0" y="1" z="0" />
+        <projection fov="50" near="1" far="1500" />
+    </camera>
+
+    <group>
+        <group>
+            <transform>
+                <rotate time="60" x="0" y="1" z="0"/>
+                <scale x="15" y="15" z="15"/>
+            </transform>
+            <models>
+                <model file="sphere_unit.3d" />
+            </models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="5" x="0" y="1" z="0"/>
+                <translate x="26" y="0" z="0"/>
+            </transform>
+            <group>
+                <transform><scale x="0.4" y="0.4" z="0.4"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="10" x="0" y="1" z="0"/>
+                <translate x="34" y="0" z="0"/>
+            </transform>
+            <group>
+                <transform><scale x="0.8" y="0.8" z="0.8"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="15" x="0" y="1" z="0"/>
+                <translate x="46" y="0" z="0"/>
+            </transform>
+            <group> <transform>
+                <rotate time="4" x="0" y="1" z="0"/>
+                <scale x="1" y="1" z="1"/>
+            </transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+            <group> <transform>
+                <rotate time="2" x="0" y="1" z="0"/>
+                <translate x="3" y="0" z="0"/>
+                <scale x="0.3" y="0.3" z="0.3"/>
+            </transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="25" x="0" y="1" z="0"/>
+                <translate x="58" y="0" z="0"/>
+            </transform>
+            <group>
+                <transform><scale x="0.7" y="0.7" z="0.7"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="50" x="0" y="1" z="0"/>
+                <translate x="84" y="0" z="0"/>
+            </transform>
+            <group>
+                <transform><scale x="4.5" y="4.5" z="4.5"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="70" x="0" y="1" z="0"/>
+                <translate x="116" y="0" z="0"/>
+            </transform>
+            <group> <transform><scale x="3.8" y="3.8" z="3.8"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+            <group> <transform>
+                <rotate angle="25" x="1" y="0" z="1"/>
+                <scale x="7" y="0.1" z="7"/>
+            </transform>
+                <models><model file="torus_ring_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="100" x="0" y="1" z="0"/>
+                <translate x="144" y="0" z="0"/>
+            </transform>
+            <group>
+                <transform><scale x="2.5" y="2.5" z="2.5"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="130" x="0" y="1" z="0"/>
+                <translate x="160" y="0" z="0"/>
+            </transform>
+            <group>
+                <transform><scale x="2.4" y="2.4" z="2.4"/></transform>
+                <models><model file="sphere_unit.3d" /></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <translate time="12" align="true">
+                    <point x="0" y="60" z="180" />
+                    <point x="120" y="0" z="0" />
+                    <point x="0" y="-30" z="-180" />
+                    <point x="-120" y="0" z="0" />
+                </translate>
+                <scale x="2" y="2" z="2"/>
+            </transform>
+            <models>
+                <model file="comet.3d" />
+            </models>
+        </group>
+
+    </group>
+</world>

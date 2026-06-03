@@ -1,0 +1,133 @@
+Com certeza. Aqui está uma explicação mais profunda e técnica da evolução do
+  Projeto de Computação Gráfica, ideal para relatórios, defesa de projeto ou
+  revisão para exames.
+
+  O projeto está dividido em dois programas principais que evoluem lado a lado:
+   1. Gerador (Generator): Uma ferramenta de linha de comandos que calcula a
+      matemática das formas geométricas e gera ficheiros no formato .3d.
+   2. Motor (Engine): Uma aplicação gráfica (baseada em OpenGL) que lê ficheiros
+      de configuração (XML), carrega os ficheiros .3d e encarrega-se de os
+      desenhar e animar no ecrã.
+
+  ---
+
+  Fase 1: As Fundações (Cálculo Geométrico e Desenho Básico)
+
+  Nesta fase inicial, o objetivo é estabelecer o fluxo de trabalho básico entre
+  as duas aplicações e entender os princípios matemáticos da representação 3D
+  (Tesselação).
+
+   * O Desafio Matemático (Generator): O mundo 3D em OpenGL é maioritariamente
+     desenhado com triângulos. O teu trabalho foi criar algoritmos em C++ que,
+     dados certos parâmetros (raio, altura, "fatias" ou slices), calculam a
+     posição exata $(x, y, z)$ dos vértices necessários para formar quatro
+     primitivas básicas:
+       * Plano: Um simples quadrado assente no eixo XZ.
+       * Caixa (Box): Seis planos unidos, requerendo atenção à orientação dos
+         triângulos para que a face "visível" fique virada para fora.
+       * Esfera: O desafio de usar trigonometria (senos e cossenos) em
+         coordenadas esféricas para calcular fatias verticais e horizontais
+         (meridianos e paralelos).
+       * Cone: Cálculo de uma base circular unida a um vértice superior único.
+      O resultado destes cálculos é exportado sequencialmente para ficheiros
+  .3d.
+   * O Primeiro Motor: O Engine utiliza uma biblioteca de parsing (tinyxml2)
+     para ler um ficheiro XML rudimentar. Este ficheiro diz apenas ao motor onde
+     os ficheiros .3d estão guardados e onde está a câmara. A renderização é
+     feita no modo mais básico do OpenGL (conhecido como Immediate Mode, usando
+     glBegin e glEnd), o que significa que o processador envia cada vértice para
+     a placa gráfica frame a frame.
+
+  ---
+
+  Fase 2: Grafo de Cena (Scene Graph) e Transformações
+
+  Um mundo 3D raramente é feito de objetos todos amontoados no centro (origem). 
+   Nesta fase, implementa-se o conceito de uma "Árvore" ou Grafo de Cena.
+
+   * A Hierarquia de Grupos: O ficheiro XML passa a suportar blocos <group> que
+     podem conter outros <group>. Isto é crucial. Se queres criar o Sistema
+     Solar, tens um grupo "Sol" e, dentro dele, o grupo "Terra". Se o Sol rodar
+     ou se mover, os seus "filhos" (Terra, Lua) herdam esse movimento
+     matematicamente.
+   * Transformações Geométricas: Introduz-se o suporte para as três matrizes de
+     transformação clássicas:
+       * Translate (Translação): Mover modelos pelos eixos X, Y e Z.
+       * Rotate (Rotação): Rodar objetos em torno de um eixo específico.
+       * Scale (Escala): Aumentar ou diminuir o tamanho dos modelos.
+      A ordem em que estas transformações são lidas e aplicadas pela pilha de
+  matrizes do OpenGL (glPushMatrix / glPopMatrix) é fundamental para que os
+  movimentos não se distorçam.
+   * A Câmara Orbital (Explorer): Criação de uma câmara dinâmica que permite ao
+     utilizador usar o teclado ou rato para viajar pela cena (movimentos como
+     aproximação, afastamento e rotação esférica). Adicionam-se modos de
+     visualização para debug: GL_POINT, GL_LINE (wireframe) e GL_FILL (sólido).
+
+  ---
+
+  Fase 3: Otimização Extrema (VBOs) e Superfícies Complexas
+
+  Esta é a fase da performance e das matemáticas avançadas para curvas. A Fase 1
+  e 2 são demasiado pesadas para as placas gráficas lidarem eficientemente
+  quando os modelos começam a ter milhares de triângulos.
+
+   * A Revolução dos VBOs (Vertex Buffer Objects): No Engine, todo o código
+     glBegin/glEnd é deitado fora. Em vez disso, assim que a aplicação arranca,
+     o programa embala todos os arrays de pontos num ficheiro .3d e envia-os de
+     uma só vez (através da função glGenBuffers) para a memória interna da Placa
+     Gráfica (VRAM). A CPU já não tem que dizer à GPU vértice a vértice o que
+     desenhar. Durante a execução, a CPU apenas envia um comando (como
+     glDrawArrays) dizendo à gráfica para desenhar o que ela já tem memorizado.
+     A performance sobe substancialmente.
+   * Curvas de Catmull-Rom (Animação): No XML, um modelo (como um cometa) pode
+     agora ter uma lista de pontos pelo qual se deve mover ao longo do tempo
+     (tempo definido num atributo temporal). O motor utiliza uma fórmula
+     matemática de interpolação cúbica (Splines de Catmull-Rom) para calcular e
+     criar uma curva suave entre esses pontos, garantindo que o objeto viaje de
+     forma contínua, sem mudanças bruscas de direção. Adicionalmente, calcula-se
+     a derivada dessa curva para obrigar o modelo a olhar para onde está a ir.
+   * Superfícies de Bezier (Teapot): O Gerador passa a suportar ficheiros que
+     não descrevem modelos prontos, mas sim as "fórmulas" para os desenhar
+     (patches). Recebendo 16 pontos de controlo e um nível de detalhe
+     (tesselação), o algoritmo gera equações paramétricas baseadas em polinómios
+     de Bernstein para calcular dinamicamente a superfície de objetos
+     extremamente complexos (o ícone da computação gráfica: o Bule de Chá de
+     Utah).
+
+  ---
+
+  Fase 4: Fotorealismo (Iluminação, Materiais e Texturas)
+
+  A fase final transforma os blocos de cor sólida num mundo com volume,
+  profundidade e texturas detalhadas, imitando a realidade.
+
+   * O Novo Formato .3d: O gerador tem de ser fortemente alterado. Um vértice já
+     não é apenas um ponto no espaço $(x,y,z)$. Ele passa a necessitar de duas
+     informações extra:
+       1. As Normais: Para calcular como a luz rebate numa superfície. (Ex: numa
+          esfera, a normal aponta do centro da esfera para o exterior do
+          vértice).
+       2. As Coordenadas de Textura (UVs): Valores (normalmente entre 0 e 1) que
+          dizem que parte de uma imagem 2D corresponde a que vértice 3D.
+   * A Matemática da Iluminação: O Engine passa a ler a posição da câmara e das
+     luzes para ativar o modelo de iluminação de Phong (ou Gouraud), ativando
+     constantes de estado do OpenGL (GL_LIGHTING, GL_LIGHT0, etc.). Suportam-se
+     diferentes tipos de luz:
+       * Luz Pontual (Point): Como uma lâmpada num quarto; emite em todas as
+         direções.
+       * Luz Direcional (Directional): Como o Sol; raios paralelos que vêm de
+         muito longe.
+       * Luz Focada (Spotlight): Como a luz de um palco ou lanterna; tem um cone
+         e uma direção específica.
+   * Materiais e Componentes de Cor: Os modelos recebem atributos no XML de como
+     reagem a estas luzes: cor difusa (a cor base), cor especular (o brilho
+     direto, tipo o reflexo branco numa bola de bilhar), componente ambiente e
+     até propriedade emissiva.
+   * Texturização (DevIL / GLEW): Introdução da biblioteca DevIL para ler
+     ficheiros .png e .jpg. Imagens da superfície de planetas (ou outros
+     padrões) são carregadas, convertidas numa grelha de píxeis para a GPU, e
+     coladas aos triângulos durante a renderização (usando funções como
+     glTexImage2D), transformando definitivamente o aspeto rudimentar das fases
+     anteriores.
+
+

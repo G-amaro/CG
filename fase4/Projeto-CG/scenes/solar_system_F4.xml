@@ -1,0 +1,174 @@
+<world>
+    <window width="1280" height="720" />
+    <camera>
+        <position x="300" y="200" z="300" />
+        <lookAt x="0" y="0" z="0" />
+        <up x="0" y="1" z="0" />
+        <projection fov="45" near="1" far="3000" />
+    </camera>
+
+    <lights>
+        <light type="point" posx="0" posy="0" posz="0" />
+        <light type="directional" dirx="1" diry="1" dirz="1" />
+    </lights>
+
+    <group>
+        <group>
+            <transform>
+                <rotate time="100" x="0" y="1" z="0" />
+                <scale x="25" y="25" z="25" />
+            </transform>
+            <models>
+                <model file="sphere_unit.3d">
+                    <texture file="sun.jpg" />
+                    <color>
+                        <emissive R="255" G="200" B="50" />
+                        <shininess value="0" />
+                    </color>
+                </model>
+            </models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="10" x="0" y="1" z="0" />
+                <translate x="40" y="0" z="0" />
+                <scale x="2" y="2" z="2" />
+            </transform>
+            <models>
+                <model file="sphere_unit.3d">
+                    <texture file="mercury.jpg" />
+                    <color><diffuse R="150" G="150" B="150" /></color>
+                </model>
+            </models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="18" x="0" y="1" z="0" />
+                <translate x="60" y="0" z="0" />
+                <scale x="4.5" y="4.5" z="4.5" />
+            </transform>
+            <models>
+                <model file="sphere_unit.3d">
+                    <texture file="venus.jpg" />
+                    <color><diffuse R="230" G="200" B="150" /></color>
+                </model>
+            </models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="25" x="0" y="1" z="0" />
+                <translate x="90" y="0" z="0" />
+            </transform>
+            <group> <transform><scale x="5" y="5" z="5" /></transform>
+                <models>
+                    <model file="sphere_unit.3d">
+                        <texture file="earth.jpg" />
+                        <color>
+                            <specular R="255" G="255" B="255" />
+                            <shininess value="128" />
+                        </color>
+                    </model>
+                </models>
+            </group>
+            <group> <transform>
+                    <rotate time="5" x="0" y="1" z="0" />
+                    <translate x="10" y="0" z="0" />
+                    <scale x="1.2" y="1.2" z="1.2" />
+                </transform>
+                <models><model file="sphere_unit.3d"><texture file="moon.jpg" /></model></models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="35" x="0" y="1" z="0" />
+                <translate x="120" y="0" z="0" />
+                <scale x="3.5" y="3.5" z="3.5" />
+            </transform>
+            <models>
+                <model file="sphere_unit.3d">
+                    <texture file="mars.jpg" />
+                    <color><diffuse R="200" G="100" B="50" /></color>
+                </model>
+            </models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="60" x="0" y="1" z="0" />
+                <translate x="170" y="0" z="0" />
+                <scale x="12" y="12" z="12" />
+            </transform>
+            <models>
+                <model file="sphere_unit.3d">
+                    <texture file="jupiter.jpg" />
+                </model>
+            </models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="90" x="0" y="1" z="0" />
+                <translate x="230" y="0" z="0" />
+            </transform>
+            <group> <transform><scale x="10" y="10" z="10" /></transform>
+                <models><model file="sphere_unit.3d"><texture file="saturn.jpg" /></model></models>
+            </group>
+            <group>
+                <transform>
+                    <rotate angle="25" x="1" y="0" z="0" />
+                    <scale x="22" y="0.3" z="22" />
+                </transform>
+                <models>
+                    <model file="torus_ring_unit.3d">
+                        <texture file="saturn_ring.png" />
+                        <color>
+                            <diffuse R="180" G="160" B="120" />
+                            <specular R="50" G="50" B="50" />
+                            <shininess value="10" />
+                        </color>
+                    </model>
+                </models>
+            </group>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="130" x="0" y="1" z="0" />
+                <translate x="280" y="0" z="0" />
+                <scale x="7" y="7" z="7" />
+            </transform>
+            <models><model file="sphere_unit.3d"><texture file="uranus.jpg" /></model></models>
+        </group>
+
+        <group>
+            <transform>
+                <rotate time="170" x="0" y="1" z="0" />
+                <translate x="330" y="0" z="0" />
+                <scale x="7" y="7" z="7" />
+            </transform>
+            <models><model file="sphere_unit.3d"><texture file="neptune.jpg" /></model></models>
+        </group>
+
+        <group>
+            <transform>
+                <translate time="25" align="true">
+                    <point x="0" y="100" z="400" />
+                    <point x="250" y="0" z="0" />
+                    <point x="0" y="-100" z="-400" />
+                    <point x="-250" y="0" z="0" />
+                </translate>
+                <scale x="3" y="3" z="3" />
+            </transform>
+            <models>
+                <model file="bezier_10.3d">
+                    <texture file="teapot.jpg" />
+                    <color><emissive R="100" G="100" B="255" /></color>
+                </model>
+            </models>
+        </group>
+    </group>
+</world>

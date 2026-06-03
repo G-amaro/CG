@@ -1,0 +1,4 @@
+/home/gongas/Desktop/CG/fase4/Projeto-CG/build/CMakeFiles/generator.dir
+/home/gongas/Desktop/CG/fase4/Projeto-CG/build/CMakeFiles/engine.dir
+/home/gongas/Desktop/CG/fase4/Projeto-CG/build/CMakeFiles/edit_cache.dir
+/home/gongas/Desktop/CG/fase4/Projeto-CG/build/CMakeFiles/rebuild_cache.dir
